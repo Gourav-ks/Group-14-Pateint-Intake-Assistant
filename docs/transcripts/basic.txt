@@ -1,0 +1,53 @@
+Patient Intake Assistant - scenario 'basic'
+==============================================================
+ASSISTANT: Welcome to the CLINIC PATIENT INTAKE ASSISTANT (synthetic demo).
+--------------------------------------------------------------
+I'll collect a few details about your visit, check anything that's missing or looks wrong, and then show you a summary to review.
+Use only synthetic data (e.g. PT-1042). Type 'help' anytime, or 'cancel' to stop.
+==============================================================
+
+What is your synthetic patient reference (e.g. PT-1042)?  (Format PT-#### . We use synthetic tokens only.)
+
+USER: PT-1042
+ASSISTANT [1/7]: Got it - Patient reference recorded. What is the patient's age in years?  (A whole number from 0 to 120.)
+
+USER: 34
+ASSISTANT [2/7]: Got it - Age recorded. What is the main reason for today's visit?  (A short phrase, e.g. 'persistent headache'.)
+
+USER: persistent headache
+ASSISTANT [3/7]: Got it - Reason for visit recorded. How long have you had this symptom?  (e.g. '3 days', '2 weeks', or 'since Monday'.)
+
+USER: 3 days
+ASSISTANT [4/7]: Got it - Symptom duration recorded. On a scale of 1 to 10, how severe is it?  (1 = mild, 10 = severe.)
+
+USER: 6
+ASSISTANT [5/7]: Got it - Severity recorded. Do you have any known allergies? (say 'none' if not)  (Comma-separated, or 'none'.)
+
+USER: penicillin
+ASSISTANT [6/7]: Got it - Known allergies recorded. Are you currently taking any medications? (say 'none' if not)  (Comma-separated, or 'none'.)
+
+USER: ibuprofen
+ASSISTANT [7/7]: Great, I have everything I need. Please review your intake summary:
+
+==============================================================
+PATIENT INTAKE SUMMARY  (synthetic - for clinician review)
+--------------------------------------------------------------
+  Patient reference      : PT-1042
+  Age                    : 34 years
+  Reason for visit       : persistent headache
+  Symptom duration       : 3 days
+  Severity               : 6 / 10
+  Known allergies        : penicillin
+  Current medications    : ibuprofen
+--------------------------------------------------------------
+Progress: [####################] 5/5 required fields
+--------------------------------------------------------------
+  Relevant clinic-guide notes (synthetic, cited):
+   - [G3] Allergy and medication safety -> Always report known allergies and current medications, including over-the-counter ones. This helps avoid unsafe prescrip...
+   - [G1] What to bring to your visit -> Bring a photo ID, your insurance or visit reference token, a list of current medications, and any relevant prior reports...
+==============================================================
+
+Is this correct? (yes / no, or tell me what to change - e.g. 'actually my age is 35')
+
+USER: yes
+ASSISTANT [7/7]: Thank you. Your intake summary is complete and has been finalised for clinician review. (Demo mode: it is printed above and saved to this session; nothing is sent anywhere.)

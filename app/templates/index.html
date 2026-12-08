@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Intake Assistant — Conversational AI (Phase I)</title>
+<style>
+  /* BITS Pilani-inspired palette (colour scheme, NOT the logo/crest). */
+  :root{
+    --navy:#191659; --cobalt:#2B2B88; --red:#CF2027; --gold:#F7BC60;
+    --ink:#1a1a2e; --muted:#5b6178; --bg:#f4f5fb; --card:#ffffff;
+    --line:#e3e5f0; --ok:#16794a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column}
+  header{background:linear-gradient(100deg,var(--navy),var(--cobalt));color:#fff;
+         padding:14px 22px;border-bottom:4px solid var(--gold);flex:0 0 auto}
+  header .row{display:flex;align-items:center;gap:14px;max-width:980px;margin:0 auto}
+  .mark{width:34px;height:34px;border-radius:50%;background:var(--gold);
+        color:var(--navy);display:flex;align-items:center;justify-content:center;
+        font-weight:800;font-size:16px;flex:0 0 auto}
+  header h1{font-size:17px;margin:0;letter-spacing:.2px}
+  header p{margin:2px 0 0;font-size:12px;color:#d9dbf0}
+  .badge{margin-left:auto;font-size:11px;background:rgba(255,255,255,.14);
+         padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.25)}
+  main{max-width:980px;width:100%;margin:0 auto;flex:1 1 auto;display:flex;
+       gap:16px;padding:16px;min-height:0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;
+         box-shadow:0 2px 10px rgba(25,22,89,.06)}
+  .chat{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+  #log{flex:1 1 auto;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:82%;padding:10px 14px;border-radius:12px;line-height:1.45;
+       font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+  .msg .who{font-size:10px;text-transform:uppercase;letter-spacing:.6px;
+            opacity:.65;display:block;margin-bottom:4px;font-weight:700}
+  .assistant{align-self:flex-start;background:#eef0fa;border:1px solid #dfe2f3;
+             border-left:4px solid var(--cobalt)}
+  .user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:3px}
+  .user .who{color:var(--gold)}
+  .sys{align-self:center;background:#fff5e8;border:1px dashed var(--gold);
+       font-size:12px;color:#7a5a16;max-width:95%}
+  .composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .composer input{flex:1;padding:11px 13px;border:1px solid var(--line);
+                  border-radius:9px;font-size:14px;outline:none}
+  .composer input:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(43,43,136,.1)}
+  button.send{background:var(--red);color:#fff;border:0;border-radius:9px;
+             padding:0 20px;font-weight:700;cursor:pointer}
+  button.send:hover{filter:brightness(.92)}
+  .side{flex:0 0 250px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+  .side h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;
+           color:var(--cobalt);margin:0;padding:14px 16px 0}
+  .prog{padding:0 16px 14px}
+  .bar{height:9px;background:#e9ebf5;border-radius:9px;overflow:hidden;margin:8px 0}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0}
+  .prog small{color:var(--muted);font-size:12px}
+  #fields{list-style:none;margin:0;padding:8px 16px 16px;font-size:12.5px}
+  #fields li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+  #fields li .dot{color:var(--red);font-weight:800;flex:0 0 auto}
+  #fields li.filled .dot{color:var(--ok)}
+  #fields li .lab{white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+  #fields li.pending{background:#fff8ee}
+  #fields li .val{margin-left:auto;color:var(--muted);max-width:96px;flex:0 0 auto;
+                  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  .hint{padding:0 16px 16px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .hint code{background:#eef0fa;padding:1px 4px;border-radius:4px}
+  @media(max-width:760px){.side{display:none}main{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="row">
+  <div class="mark">PI</div>
+  <div><h1>Patient Intake Assistant</h1>
+  <p>AIMLCZG521 · Conversational AI · Phase I — synthetic demo</p></div>
+  <span class="badge" id="phaseBadge">connecting…</span>
+</div></header>
+<main>
+  <section class="panel chat">
+    <div id="log"></div>
+    <form class="composer" id="form" autocomplete="off">
+      <input id="text" placeholder="Type your answer… e.g. PT-1042, 34, '3 days'" autofocus>
+      <button class="send" type="submit">Send</button>
+    </form>
+  </section>
+  <aside class="panel side">
+    <h2>Intake progress</h2>
+    <div class="prog">
+      <div class="bar"><i id="bar"></i></div>
+      <small id="progText">0/7 fields collected</small>
+    </div>
+    <h2>Form fields</h2>
+    <ul id="fields"></ul>
+    <div class="hint">
+      <b>Try:</b> <code>help</code> · <code>state</code> (in CLI) ·
+      <code>actually my age is 35</code> to correct a value ·
+      <code>cancel</code> to stop. Synthetic data only.
+    </div>
+  </aside>
+</main>
+<script>
+const logEl = document.getElementById('log');
+const formEl = document.getElementById('form');
+const textEl = document.getElementById('text');
+let sessionId = null;
+
+function addMsg(who, text, cls){
+  const d = document.createElement('div');
+  d.className = 'msg ' + (cls || who);
+  const w = document.createElement('span'); w.className='who'; w.textContent=who;
+  d.appendChild(w); d.appendChild(document.createTextNode(text));
+  logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+}
+
+function renderFields(form){
+  fetch('/api/fields').then(r=>r.json()).then(fields=>{
+    const ul=document.getElementById('fields'); ul.innerHTML='';
+    fields.forEach(f=>{
+      const li=document.createElement('li');
+      const v=form[f.name];
+      const filled = v!==null && v!==undefined && v!=='';
+      li.className = (filled?'filled ':'') + (f.name===window.__pending?'pending':'');
+      const dot=document.createElement('span'); dot.className='dot'; dot.textContent=filled?'✓':'○';
+      const lab=document.createElement('span'); lab.className='lab';
+      lab.textContent=f.label;
+      if(f.required){ const star=document.createElement('b'); star.textContent='*';
+                      star.style.cssText='color:var(--red);font-size:10px;vertical-align:super;margin-left:2px';
+                      lab.appendChild(star); }
+      const val=document.createElement('span'); val.className='val';
+      val.textContent = filled ? (Array.isArray(v)?(v.length?v.join(', '):'none'):String(v)) : '—';
+      li.append(dot,lab,val); ul.appendChild(li);
+    });
+  });
+}
+
+function apply(resp){
+  window.__pending = resp.pending_field;
+  document.getElementById('phaseBadge').textContent = 'phase: '+resp.phase;
+  const pct = resp.total? Math.round(resp.filled/resp.total*100):0;
+  document.getElementById('bar').style.width = pct+'%';
+  document.getElementById('progText').textContent = resp.filled+'/'+resp.total+' fields collected';
+  renderFields(resp.form||{});
+  addMsg('assistant', resp.reply);
+}
+
+async function boot(){
+  const r = await fetch('/api/session',{method:'POST'});
+  const d = await r.json();
+  sessionId = d.session_id;
+  document.getElementById('phaseBadge').textContent='phase: '+d.phase;
+  window.__pending = d.pending_field;
+  addMsg('assistant', d.greeting);
+  renderFields({});
+}
+
+formEl.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const text=textEl.value.trim(); if(!text) return;
+  addMsg('you', text, 'user'); textEl.value='';
+  const r=await fetch('/api/turn',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({session_id:sessionId,text:text})});
+  const d=await r.json();
+  if(d.error){ addMsg('system', 'Error: '+d.error, 'sys'); return; }
+  apply(d);
+});
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Patient Intake Assistant - scenario 'neg_unknown_cancel'
+==============================================================
+ASSISTANT: Welcome to the CLINIC PATIENT INTAKE ASSISTANT (synthetic demo).
+--------------------------------------------------------------
+I'll collect a few details about your visit, check anything that's missing or looks wrong, and then show you a summary to review.
+Use only synthetic data (e.g. PT-1042). Type 'help' anytime, or 'cancel' to stop.
+==============================================================
+
+What is your synthetic patient reference (e.g. PT-1042)?  (Format PT-#### . We use synthetic tokens only.)
+
+USER: asdf qwerty zxcv
+ASSISTANT [0/7]: I couldn't record the Patient reference. 'asdf qwerty zxcv' is not a valid synthetic patient reference. Format: PT- plus four digits, e.g. PT-1042. Let's try that again. What is your synthetic patient reference (e.g. PT-1042)?  (Format PT-#### . We use synthetic tokens only.)
+
+USER: cancel
+ASSISTANT [0/7]: Intake cancelled. No information has been submitted. Type 'start' to begin a fresh intake.

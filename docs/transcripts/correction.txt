@@ -1,0 +1,76 @@
+Patient Intake Assistant - scenario 'correction'
+==============================================================
+ASSISTANT: Welcome to the CLINIC PATIENT INTAKE ASSISTANT (synthetic demo).
+--------------------------------------------------------------
+I'll collect a few details about your visit, check anything that's missing or looks wrong, and then show you a summary to review.
+Use only synthetic data (e.g. PT-1042). Type 'help' anytime, or 'cancel' to stop.
+==============================================================
+
+What is your synthetic patient reference (e.g. PT-1042)?  (Format PT-#### . We use synthetic tokens only.)
+
+USER: PT-3310
+ASSISTANT [1/7]: Got it - Patient reference recorded. What is the patient's age in years?  (A whole number from 0 to 120.)
+
+USER: 45
+ASSISTANT [2/7]: Got it - Age recorded. What is the main reason for today's visit?  (A short phrase, e.g. 'persistent headache'.)
+
+USER: lower back pain
+ASSISTANT [3/7]: Got it - Reason for visit recorded. How long have you had this symptom?  (e.g. '3 days', '2 weeks', or 'since Monday'.)
+
+USER: 2 weeks
+ASSISTANT [4/7]: Got it - Symptom duration recorded. On a scale of 1 to 10, how severe is it?  (1 = mild, 10 = severe.)
+
+USER: 5
+ASSISTANT [5/7]: Got it - Severity recorded. Do you have any known allergies? (say 'none' if not)  (Comma-separated, or 'none'.)
+
+USER: none
+ASSISTANT [6/7]: Got it - Known allergies recorded. Are you currently taking any medications? (say 'none' if not)  (Comma-separated, or 'none'.)
+
+USER: none
+ASSISTANT [7/7]: Great, I have everything I need. Please review your intake summary:
+
+==============================================================
+PATIENT INTAKE SUMMARY  (synthetic - for clinician review)
+--------------------------------------------------------------
+  Patient reference      : PT-3310
+  Age                    : 45 years
+  Reason for visit       : lower back pain
+  Symptom duration       : 2 weeks
+  Severity               : 5 / 10
+  Known allergies        : none reported
+  Current medications    : none reported
+--------------------------------------------------------------
+Progress: [####################] 5/5 required fields
+--------------------------------------------------------------
+  Relevant clinic-guide notes (synthetic, cited):
+   - [G3] Allergy and medication safety -> Always report known allergies and current medications, including over-the-counter ones. This helps avoid unsafe prescrip...
+   - [G4] Severe symptom escalation -> For severity 8-10 or emergency symptoms such as chest pain or difficulty breathing, the intake is flagged for urgent tri...
+==============================================================
+
+Is this correct? (yes / no, or tell me what to change - e.g. 'actually my age is 35')
+
+USER: actually my age is 46
+ASSISTANT [7/7]: Great, I have everything I need. Please review your intake summary:
+
+==============================================================
+PATIENT INTAKE SUMMARY  (synthetic - for clinician review)
+--------------------------------------------------------------
+  Patient reference      : PT-3310
+  Age                    : 46 years
+  Reason for visit       : lower back pain
+  Symptom duration       : 2 weeks
+  Severity               : 5 / 10
+  Known allergies        : none reported
+  Current medications    : none reported
+--------------------------------------------------------------
+Progress: [####################] 5/5 required fields
+--------------------------------------------------------------
+  Relevant clinic-guide notes (synthetic, cited):
+   - [G3] Allergy and medication safety -> Always report known allergies and current medications, including over-the-counter ones. This helps avoid unsafe prescrip...
+   - [G4] Severe symptom escalation -> For severity 8-10 or emergency symptoms such as chest pain or difficulty breathing, the intake is flagged for urgent tri...
+==============================================================
+
+Is this correct? (yes / no, or tell me what to change - e.g. 'actually my age is 35')
+
+USER: yes
+ASSISTANT [7/7]: Thank you. Your intake summary is complete and has been finalised for clinician review. (Demo mode: it is printed above and saved to this session; nothing is sent anywhere.)

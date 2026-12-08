@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment / secrets (assignment: keep credentials out of the repository)
+.env
+*.env
+!.env.example
+
+# Local run artifacts
+_web.log
+*.log
+screenshots/*.tmp
+
+# OS
+Thumbs.db
+.DS_Store

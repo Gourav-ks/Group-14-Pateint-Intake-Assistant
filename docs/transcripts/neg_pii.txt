@@ -1,0 +1,12 @@
+Patient Intake Assistant - scenario 'neg_pii'
+==============================================================
+ASSISTANT: Welcome to the CLINIC PATIENT INTAKE ASSISTANT (synthetic demo).
+--------------------------------------------------------------
+I'll collect a few details about your visit, check anything that's missing or looks wrong, and then show you a summary to review.
+Use only synthetic data (e.g. PT-1042). Type 'help' anytime, or 'cancel' to stop.
+==============================================================
+
+What is your synthetic patient reference (e.g. PT-1042)?  (Format PT-#### . We use synthetic tokens only.)
+
+USER: my name is Rahul and my email is rahul@example.com
+ASSISTANT [0/7]: I couldn't record the Patient reference. That looks like an email address. Use a synthetic token such as PT-1042. Never enter real patient details. Let's try that again. What is your synthetic patient reference (e.g. PT-1042)?  (Format PT-#### . We use synthetic tokens only.)

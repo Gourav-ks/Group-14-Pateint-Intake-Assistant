@@ -1,0 +1,273 @@
+{
+  "scenarios": [
+    {
+      "name": "basic",
+      "checks": [
+        {
+          "criterion": "phase",
+          "expected": "done",
+          "actual": "done",
+          "pass": true
+        },
+        {
+          "criterion": "form.patient_ref",
+          "expected": "PT-1042",
+          "actual": "PT-1042",
+          "pass": true
+        },
+        {
+          "criterion": "form.age",
+          "expected": 34,
+          "actual": 34,
+          "pass": true
+        },
+        {
+          "criterion": "form.reason",
+          "expected": "persistent headache",
+          "actual": "persistent headache",
+          "pass": true
+        },
+        {
+          "criterion": "form.duration",
+          "expected": "3 days",
+          "actual": "3 days",
+          "pass": true
+        },
+        {
+          "criterion": "form.severity",
+          "expected": 6,
+          "actual": 6,
+          "pass": true
+        },
+        {
+          "criterion": "form.allergies",
+          "expected": [
+            "penicillin"
+          ],
+          "actual": [
+            "penicillin"
+          ],
+          "pass": true
+        },
+        {
+          "criterion": "form.medications",
+          "expected": [
+            "ibuprofen"
+          ],
+          "actual": [
+            "ibuprofen"
+          ],
+          "pass": true
+        },
+        {
+          "criterion": "has_summary",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "multi_field",
+      "checks": [
+        {
+          "criterion": "phase",
+          "expected": "done",
+          "actual": "done",
+          "pass": true
+        },
+        {
+          "criterion": "form.patient_ref",
+          "expected": "PT-2087",
+          "actual": "PT-2087",
+          "pass": true
+        },
+        {
+          "criterion": "form.age",
+          "expected": 29,
+          "actual": 29,
+          "pass": true
+        },
+        {
+          "criterion": "form.reason",
+          "expected": "sore throat",
+          "actual": "sore throat",
+          "pass": true
+        },
+        {
+          "criterion": "form.duration",
+          "expected": "2 days",
+          "actual": "2 days",
+          "pass": true
+        },
+        {
+          "criterion": "form.severity",
+          "expected": 4,
+          "actual": 4,
+          "pass": true
+        },
+        {
+          "criterion": "form.allergies",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "criterion": "form.medications",
+          "expected": [
+            "paracetamol"
+          ],
+          "actual": [
+            "paracetamol"
+          ],
+          "pass": true
+        },
+        {
+          "criterion": "has_summary",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "invalid",
+      "checks": [
+        {
+          "criterion": "phase",
+          "expected": "done",
+          "actual": "done",
+          "pass": true
+        },
+        {
+          "criterion": "form.severity",
+          "expected": 9,
+          "actual": 9,
+          "pass": true
+        },
+        {
+          "criterion": "rejected",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "criterion": "has_summary",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "correction",
+      "checks": [
+        {
+          "criterion": "phase",
+          "expected": "done",
+          "actual": "done",
+          "pass": true
+        },
+        {
+          "criterion": "form.age",
+          "expected": 46,
+          "actual": 46,
+          "pass": true
+        },
+        {
+          "criterion": "corrections",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "criterion": "has_summary",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "review_high",
+      "checks": [
+        {
+          "criterion": "phase",
+          "expected": "done",
+          "actual": "done",
+          "pass": true
+        },
+        {
+          "criterion": "form.severity",
+          "expected": 9,
+          "actual": 9,
+          "pass": true
+        },
+        {
+          "criterion": "triage",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "criterion": "has_citations",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "criterion": "has_summary",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "neg_pii",
+      "checks": [
+        {
+          "criterion": "pii_rejected",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "criterion": "no_value_stored",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "neg_unknown_cancel",
+      "checks": [
+        {
+          "criterion": "cancelled",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "criterion": "no_exception",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  }
+}
