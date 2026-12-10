@@ -159,12 +159,9 @@ def parse(text: str) -> NLUResult:
             chunk = _extract_chunk(text, n, mentioned)
             if not chunk:
                 continue
-            # A shared clause such as "sore throat for 2 days" must still yield
-            # a clean reason and a clean duration for their own validators.
-            if n == "reason":
-                chunk = _remove_field_label(chunk, "reason")
-            elif n == "duration":
-                chunk = _remove_field_label(chunk, "duration")
+            # Strip field-label scaffolding so each validator receives a clean value
+            # (including shared clauses like "sore throat for 2 days").
+            chunk = _remove_field_label(chunk, n)
             if chunk:
                 slots[n] = chunk
     elif len(mentioned) == 1:

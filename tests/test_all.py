@@ -87,9 +87,18 @@ class TestNLU:
         assert r.intent == "provide_info"
         assert r.slots == {
             "patient_ref": "PT-2087",
-            "age": "I'm 29",
+            "age": "29",
             "reason": "sore throat",
             "duration": "2 days",
+        }
+
+    def test_multi_field_label_stripping_safety_fields(self):
+        r = parse("severity 6, no allergies, taking ibuprofen")
+        assert r.intent == "provide_info"
+        assert r.slots == {
+            "severity": "6",
+            "allergies": "no",
+            "medications": "ibuprofen",
         }
 
     def test_age_years_old_and_duration_abbreviations(self):
