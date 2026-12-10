@@ -87,9 +87,18 @@ class TestNLU:
         assert r.intent == "provide_info"
         assert r.slots == {
             "patient_ref": "PT-2087",
-            "age": "I'm 29",
+            "age": "29",
             "reason": "sore throat",
             "duration": "2 days",
+        }
+
+    def test_multi_field_label_stripping_safety_fields(self):
+        r = parse("severity 6, no allergies, taking ibuprofen")
+        assert r.intent == "provide_info"
+        assert r.slots == {
+            "severity": "6",
+            "allergies": "no",
+            "medications": "ibuprofen",
         }
 
     def test_age_years_old_and_duration_abbreviations(self):
@@ -97,6 +106,14 @@ class TestNLU:
         assert r.slots.get("age") == "34"
         assert infer_field("2 wks") == "duration"
         assert infer_field("3 hrs") == "duration"
+
+    def test_infer_severity_fraction_and_symptom_keywords(self):
+        assert infer_field("8/10") == "severity"
+        assert infer_field("7 out of 10") == "severity"
+        r = parse("PT-1042, dizziness for 3 days")
+        assert r.slots.get("patient_ref") == "PT-1042"
+        assert r.slots.get("reason") == "dizziness"
+        assert r.slots.get("duration") == "3 days"
 
 
 # ===========================================================================

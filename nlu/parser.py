@@ -65,13 +65,6 @@ _HELP_Q = re.compile(
 _WHAT_COLLECTED = re.compile(r"\b(what (?:have|did).*(?:collect|record|got|ask)|"
                             r"(?:show|list).*(?:collected|recorded|so far))\b", re.I)
 
-_CORRECTION_PATTERNS = (
-    # "actually my age is 35", "sorry, that was 35", "make the age 35",
-    # "change the age to 35", "no, make it 35", "I meant 35"
-    re.compile(r"\b(?:no[,.]?\s+)?(?:actually|sorry|i mean|i meant|"
-               r"change|correct|make|set|update|edit|scratch that|"
-               r"instead of|rather than)\b.*", re.I),
-)
 _CORRECTION_VERBS = re.compile(
     r"^(?:no[,.]?\s+)?(?:actually[,.]?\s+|sorry[,.]?\s+)?"
     r"(?:change|correct|make|set|update|edit|i mean|i meant|instead|rather)\b",
@@ -90,7 +83,9 @@ _SLOT_KEYWORDS: Dict[str, re.Pattern] = {
     "reason": re.compile(r"\b(reason|chief complaint|symptom|because|"
                          r"i (?:have|feel|am (?:feeling|experiencing))|suffering|"
                          r"problem|complaint|pain|ache|fever|cough|headache|"
-                         r"rash|infection|checkup|follow.?up|for (?:my|a|the))\b", re.I),
+                         r"dizziness|dizzy|nausea|vomiting|fatigue|swelling|"
+                         r"migraine|sore throat|shortness of breath|chest|"
+                         r"rash|infection|flu|cold|checkup|follow.?up|for (?:my|a|the))\b", re.I),
     "duration": re.compile(r"\b(days?|weeks?|months?|years?|hours?|since|"
                            r"for (?:about|around|the past|)\s*\d|how long|"
                            r"duration|started|began|onset)\b", re.I),
@@ -149,9 +144,7 @@ def parse(text: str) -> NLUResult:
         # Try to resolve the single target field: explicit keyword, else the
         # last-clarified field (filled in by the dialogue manager via
         # `parse_with_context`).
-        if len(mentioned) == 1:
-            target = mentioned[0]
-        elif mentioned:
+        if mentioned:
             target = mentioned[0]
         # Strip correction framing and named field tokens to get the raw value.
         value = _strip_correction(text, target)
@@ -166,12 +159,9 @@ def parse(text: str) -> NLUResult:
             chunk = _extract_chunk(text, n, mentioned)
             if not chunk:
                 continue
-            # A shared clause such as "sore throat for 2 days" must still yield
-            # a clean reason and a clean duration for their own validators.
-            if n == "reason":
-                chunk = _remove_field_label(chunk, "reason")
-            elif n == "duration":
-                chunk = _remove_field_label(chunk, "duration")
+            # Strip field-label scaffolding so each validator receives a clean value
+            # (including shared clauses like "sore throat for 2 days").
+            chunk = _remove_field_label(chunk, n)
             if chunk:
                 slots[n] = chunk
     elif len(mentioned) == 1:
@@ -359,8 +349,8 @@ def _infer_field(bare: str) -> Optional[str]:
     if re.fullmatch(r"\d{1,3}\s*(?:hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|d|w|m|y)", t, re.I) \
             or re.match(r"^since\b", t, re.I):
         return "duration"
-    if t.lower() in ("none", "no", "nka", "nil", "nothing"):
-        return "allergies"
+    if re.fullmatch(r"(?:10|[1-9])\s*(?:/|out of)\s*10", t, re.I):
+        return "severity"
     if re.fullmatch(r"\d{1,3}", t):
         n = int(t)
         return "severity" if n <= 10 else "age"
