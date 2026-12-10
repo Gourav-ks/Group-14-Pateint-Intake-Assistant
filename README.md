@@ -1,9 +1,9 @@
 # Patient Intake Assistant — Phase I Submission
 
-**Course:** AIMLCZG521 · Conversational AI · S1-26 · BITS Pilani WILP
+- **Course:** AIMLCZG521 · Conversational AI · S1-26 · BITS Pilani WILP
 **Assessment:** Assignment 1 — Phase I, Core Implementation 
 **Problem:** Appendix A → Healthcare → Group #14, *Patient intake assistant*
-**Phase I tag** 'assignment-1'
+**Phase I tag** → 'assignment-1'
 
 > **Assignment brief ** "Collect visit details using a synthetic intake form,
 > clarify missing fields, and return a summary for review."
