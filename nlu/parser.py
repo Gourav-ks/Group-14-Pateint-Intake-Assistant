@@ -324,7 +324,7 @@ def _remove_field_label(text: str, field: str) -> str:
 
     labels = {
         "patient_ref": r"\b(?:patient (?:ref|reference|id)|my (?:id|reference)|ref(?:erence)?)\s*(?:is|:|=|no\.?|#)?\s*",
-        "age": r"\b(?:my |the |patient'?s? )?(?:age)\s*(?:is|:|=)?\s*|\bi'?m\s+|\b\d{1,3}\s*years? old\b",
+        "age": r"\b(?:my |the |patient'?s? )?(?:age)\s*(?:is|:|=)?\s*|\bi'?m\s+|\byears?\s*old\b|\byo\b",
         "severity": r"\b(?:severity|pain (?:level|score)|rate|scale|score|level)\s*(?:is|of|:|=)?\s*|\bout of\s*|\b/\s*10\b",
         "allergies": r"\b(?:allerg(?:y|ies|ic)|known allergies)\s*(?:to|are|is|:|=)?\s*",
         "medications": r"\b(?:medication|medicine|meds?|taking|prescription|drugs?)\s*(?:are|is|:|=)?\s*",
@@ -356,7 +356,7 @@ def _infer_field(bare: str) -> Optional[str]:
     t = bare.strip()
     if re.fullmatch(r"PT-?\d{4}", t, re.I):
         return "patient_ref"
-    if re.fullmatch(r"\d{1,3}\s*(?:days?|weeks?|months?|years?|hours?|d|w|m|y)", t, re.I) \
+    if re.fullmatch(r"\d{1,3}\s*(?:hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|d|w|m|y)", t, re.I) \
             or re.match(r"^since\b", t, re.I):
         return "duration"
     if t.lower() in ("none", "no", "nka", "nil", "nothing"):

@@ -82,6 +82,22 @@ class TestNLU:
         assert "patient_ref" in s["parameters"]["properties"]
         assert "reason" in s["parameters"]["required"]
 
+    def test_multi_field_shared_clause(self):
+        r = parse("PT-2087, I'm 29, here for a sore throat for 2 days")
+        assert r.intent == "provide_info"
+        assert r.slots == {
+            "patient_ref": "PT-2087",
+            "age": "I'm 29",
+            "reason": "sore throat",
+            "duration": "2 days",
+        }
+
+    def test_age_years_old_and_duration_abbreviations(self):
+        r = parse("I'm 34 years old")
+        assert r.slots.get("age") == "34"
+        assert infer_field("2 wks") == "duration"
+        assert infer_field("3 hrs") == "duration"
+
 
 # ===========================================================================
 # Unit tests: retrieval (Member 4)
