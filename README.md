@@ -14,6 +14,11 @@ produces a reviewable summary with severity-based triage and cited guidance. The
 implemented with the Python standard library only; the optional web interface uses Flask.
 No credentials, network access, external model, or patient data are required.
 
+Team Members-
+2025AA05357   GOURAV KUMAR SARKAR
+2025AA05246   BAGASRAWALA MURTUZA IBRAHIM FATEMA
+2025AA05842   RAJEEV MUDGAL
+
 ---
 
 ## 1. Problem statement and scope
