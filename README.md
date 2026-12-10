@@ -3,7 +3,6 @@
 **Course:** AIMLCZG521 · Conversational AI · S1-26 · BITS Pilani WILP
 **Assessment:** Assignment 1 — Phase I, Core Implementation (10 marks)
 **Problem:** Appendix A → Healthcare → Group #3, *Patient intake assistant*
-**Team:** four members · **Repository tag:** `assignment-1`
 
 > **Assignment brief (verbatim).** "Collect visit details using a synthetic intake form,
 > clarify missing fields, and return a summary for review."
