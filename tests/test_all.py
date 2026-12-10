@@ -98,6 +98,14 @@ class TestNLU:
         assert infer_field("2 wks") == "duration"
         assert infer_field("3 hrs") == "duration"
 
+    def test_infer_severity_fraction_and_symptom_keywords(self):
+        assert infer_field("8/10") == "severity"
+        assert infer_field("7 out of 10") == "severity"
+        r = parse("PT-1042, dizziness for 3 days")
+        assert r.slots.get("patient_ref") == "PT-1042"
+        assert r.slots.get("reason") == "dizziness"
+        assert r.slots.get("duration") == "3 days"
+
 
 # ===========================================================================
 # Unit tests: retrieval (Member 4)

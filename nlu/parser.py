@@ -83,7 +83,9 @@ _SLOT_KEYWORDS: Dict[str, re.Pattern] = {
     "reason": re.compile(r"\b(reason|chief complaint|symptom|because|"
                          r"i (?:have|feel|am (?:feeling|experiencing))|suffering|"
                          r"problem|complaint|pain|ache|fever|cough|headache|"
-                         r"rash|infection|checkup|follow.?up|for (?:my|a|the))\b", re.I),
+                         r"dizziness|dizzy|nausea|vomiting|fatigue|swelling|"
+                         r"migraine|sore throat|shortness of breath|chest|"
+                         r"rash|infection|flu|cold|checkup|follow.?up|for (?:my|a|the))\b", re.I),
     "duration": re.compile(r"\b(days?|weeks?|months?|years?|hours?|since|"
                            r"for (?:about|around|the past|)\s*\d|how long|"
                            r"duration|started|began|onset)\b", re.I),
@@ -350,6 +352,8 @@ def _infer_field(bare: str) -> Optional[str]:
     if re.fullmatch(r"\d{1,3}\s*(?:hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|d|w|m|y)", t, re.I) \
             or re.match(r"^since\b", t, re.I):
         return "duration"
+    if re.fullmatch(r"(?:10|[1-9])\s*(?:/|out of)\s*10", t, re.I):
+        return "severity"
     if re.fullmatch(r"\d{1,3}", t):
         n = int(t)
         return "severity" if n <= 10 else "age"
