@@ -65,13 +65,6 @@ _HELP_Q = re.compile(
 _WHAT_COLLECTED = re.compile(r"\b(what (?:have|did).*(?:collect|record|got|ask)|"
                             r"(?:show|list).*(?:collected|recorded|so far))\b", re.I)
 
-_CORRECTION_PATTERNS = (
-    # "actually my age is 35", "sorry, that was 35", "make the age 35",
-    # "change the age to 35", "no, make it 35", "I meant 35"
-    re.compile(r"\b(?:no[,.]?\s+)?(?:actually|sorry|i mean|i meant|"
-               r"change|correct|make|set|update|edit|scratch that|"
-               r"instead of|rather than)\b.*", re.I),
-)
 _CORRECTION_VERBS = re.compile(
     r"^(?:no[,.]?\s+)?(?:actually[,.]?\s+|sorry[,.]?\s+)?"
     r"(?:change|correct|make|set|update|edit|i mean|i meant|instead|rather)\b",
@@ -149,9 +142,7 @@ def parse(text: str) -> NLUResult:
         # Try to resolve the single target field: explicit keyword, else the
         # last-clarified field (filled in by the dialogue manager via
         # `parse_with_context`).
-        if len(mentioned) == 1:
-            target = mentioned[0]
-        elif mentioned:
+        if mentioned:
             target = mentioned[0]
         # Strip correction framing and named field tokens to get the raw value.
         value = _strip_correction(text, target)
@@ -359,8 +350,6 @@ def _infer_field(bare: str) -> Optional[str]:
     if re.fullmatch(r"\d{1,3}\s*(?:hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|d|w|m|y)", t, re.I) \
             or re.match(r"^since\b", t, re.I):
         return "duration"
-    if t.lower() in ("none", "no", "nka", "nil", "nothing"):
-        return "allergies"
     if re.fullmatch(r"\d{1,3}", t):
         n = int(t)
         return "severity" if n <= 10 else "age"
